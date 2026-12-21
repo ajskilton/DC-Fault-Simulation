@@ -86,9 +86,9 @@ All five examples run to completion. Against the existing Python solvers
 
 | Case | Diode | Python | ngspice |
 |---|---|---|---|
-| radial P–P, I²t 0–10 ms | T2 D1 / T3 D1 | 20.46 / 72.66 A²s | 20.02 / 72.87 A²s |
-| ring P–P, I²t 0–10 ms | T3 D1 | 305.83 A²s | 305.92 A²s |
-| meshed P–P, I²t 0–10 ms; peak | T3 D1 | 153.04 A²s; 423.5 A | 152.99 A²s; 424.0 A |
+| radial P–P, I²t 0–10 ms | T2 D1 / T3 D1 | 20.46 / 72.66 A²s | 20.02 / 72.85 A²s |
+| ring P–P, I²t 0–10 ms | T3 D1 | 305.83 A²s | 305.86 A²s |
+| meshed P–P, I²t 0–10 ms; peak | T3 D1 | 153.04 A²s; 423.5 A | 152.95 A²s; 423.6 A |
 | ring NPC P–G, 0–40 ms, peak / I²t | T1 D1b | 176.7 A / 189.4 A²s | 176.7 A / 189.3 A²s |
 | ring NPC P–G, 0–40 ms, peak / I²t | T3 D1b | 157.0 A / 149.9 A²s | 157.0 A / 149.8 A²s |
 

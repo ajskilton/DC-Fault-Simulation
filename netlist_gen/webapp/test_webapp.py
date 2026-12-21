@@ -64,8 +64,8 @@ def main():
         c = get(f"/api/jobs/{job['id']}/case/0")
         rows = {r["label"]: r for r in c["metrics"]["rows"]}
         i2t = rows["T3_D1"]["i2t"]
-        print(f"ring P-P, T3 D1 I2t 0-10 ms: {i2t:.2f} A2s (README reference 305.92)")
-        assert abs(i2t - 305.92) / 305.92 < 0.01, i2t
+        print(f"ring P-P, T3 D1 I2t 0-10 ms: {i2t:.2f} A2s (README reference 305.86)")
+        assert abs(i2t - 305.86) / 305.86 < 0.01, i2t
         ids = ",".join(s["id"] for s in c["signals"][:2])
         d = get(f"/api/jobs/{job['id']}/data/0?ids={urllib.request.quote(ids)}&n=300")
         assert len(d["t"]) <= 600 and len(d["y"]) == 2
