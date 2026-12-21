@@ -114,3 +114,6 @@ dialog textarea { width: min(1000px, 86vw); height: 62vh; font: 12px/1.35 Consol
 pre.log { max-height: 60vh; overflow: auto; background: #f6f7f9; padding: 8px; font-size: 11.5px; }
 .u-legend { font-size: 11.5px; }
 .u-legend .u-series th { font-weight: 500; }
+pre.spice { font: 11px/1.35 Consolas, "Cascadia Mono", monospace; background: #f6f7f9; border: 1px solid #e0e3e8; border-radius: 4px; padding: 6px 8px; max-height: 260px; overflow: auto; margin: 4px 0 6px; white-space: pre; }
+#props h4.spicehead { display: flex; justify-content: space-between; align-items: center; }
+#props h4.spicehead select { font-size: 11px; padding: 1px 4px; text-transform: none; }
