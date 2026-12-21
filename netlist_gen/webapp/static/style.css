@@ -114,3 +114,14 @@ dialog textarea { width: min(1000px, 86vw); height: 62vh; font: 12px/1.35 Consol
 pre.log { max-height: 60vh; overflow: auto; background: #f6f7f9; padding: 8px; font-size: 11.5px; }
 .u-legend { font-size: 11.5px; }
 .u-legend .u-series th { font-weight: 500; }
+.schembox svg.schem { width: 100%; height: auto; display: block; background: #fcfcfd; border: 1px solid #e0e3e8; border-radius: 4px; margin: 4px 0; }
+svg.schem .w { fill: none; stroke: #1d2330; stroke-width: 1.3; }
+svg.schem circle.w { fill: #fff; }
+svg.schem .dio { fill: #1d2330; stroke: #1d2330; stroke-width: 1; }
+svg.schem .dot { fill: #1d2330; }
+svg.schem .term { fill: #fff; stroke: #2357b5; stroke-width: 1.6; }
+svg.schem text { font: 9.5px system-ui, "Segoe UI", sans-serif; fill: #1d2330; }
+svg.schem text.tl { font-weight: 700; fill: #2357b5; font-size: 11px; }
+svg.schem text.cl { font-weight: 600; }
+svg.schem text.cv { fill: #556; }
+svg.schem text.net { fill: #a0522d; font-style: italic; }

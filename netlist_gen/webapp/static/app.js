@@ -40,6 +40,7 @@ function num(x) {
   if (!m) return NaN;
   return parseFloat(m[1]) * (m[2] ? SUFFIX[m[2]] : 1);
 }
+window.netgenNum = (x) => num(x);
 function eng(x, digits = 4) {
   if (x === null || x === undefined) return "";
   if (typeof x !== "number") return String(x);
@@ -671,6 +672,7 @@ function renderProps() {
     el("div", { class: "frow" }, el("label", {}, "Name"), nameInp));
   const getObj = objGetter([KIND[k], n]);
   if (k === "converter") {
+    P.append(convSchematicBox(n));
     P.append(section("Parameters", F_CONV, getObj, withSystem(effDefaults("converter"))));
     P.append(el("div", { class: "small" }, "Blank fields inherit the converter defaults (global settings). Blue fields are set on this item."));
   } else if (k === "bus") {
@@ -719,6 +721,18 @@ function renderProps() {
     el("button", { onclick: deleteSel }, "Delete"),
     el("button", { onclick: () => select(null) }, "Global settings")));
 }
+/* Schematic of one converter (schematic.js), redrawn on every edit. */
+function convSchematicBox(name) {
+  const p = deepMerge(effDefaults("converter"), S.cfg.converters[name]);
+  const vSys = num(deepMerge(S.info.defaults.system, S.cfg.system).v_pole);
+  const { svg, notes } = window.convSchematic(p, name, vSys);
+  return el("div", { class: "schembox" },
+    el("h4", {}, "Schematic"),
+    svg,
+    el("div", { class: "small" }, notes.join(" · ") + ". Every diode has " +
+      eng(num(deepMerge(S.info.defaults.models, S.cfg.models).diode_r_off)).replace("meg", " M") + "Ω in parallel (models.diode_r_off)."));
+}
+
 function withSystem(d) {
   const out = clone(d);
   if (out.v_pole === null || out.v_pole === undefined) out.v_pole = null;
