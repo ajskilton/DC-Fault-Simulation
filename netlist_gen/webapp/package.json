@@ -1,0 +1,11 @@
+{
+  "name": "netgen-webapp-static",
+  "private": true,
+  "description": "Browser-only build of the netgen web front end (GitHub Pages). Run: npm ci && python build_static.py",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "eecircuit-engine": "1.9.0",
+    "js-yaml": "4.1.0",
+    "pyodide": "0.27.7"
+  }
+}

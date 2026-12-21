@@ -1,0 +1,29 @@
+# Radial 3-terminal network (dc3t_fault_sim.py "radial"): T1 hub feeding T2 and T3.
+# Fault at the midpoint of L12. Values not given here come from DEFAULTS in netgen.py.
+title: Radial 3-terminal, 10 km lines, P-P fault at L12 midpoint
+
+sim:
+  tstop: 10e-3
+  tstep: 1e-7           # print step [s]
+  tmax: 1e-7            # max step; 1 us overshoots diode peaks ~40 % in ngspice
+
+converter_defaults:
+  type: capacitor        # capacitor | bridge2l | npc
+  c_pole: 2e-3
+  ner_ohm: 1.0
+
+converters:
+  T1: {}
+  T2: {}
+  T3: {}
+
+line_defaults:
+  cable: nexans_al_35
+  pi_per_km: 1
+
+lines:
+  L12: {from: T1, to: T2, length_km: 10}
+  L13: {from: T1, to: T3, length_km: 10}
+
+faults:
+  F1: {line: L12, position: 0.5, type: PP, r_ohm: 1.0}

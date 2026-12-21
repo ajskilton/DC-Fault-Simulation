@@ -1,0 +1,35 @@
+# Arbitrary topology example: 4 converters, one passive junction J with an
+# earthed sheath, mixed cables and section density, and a fault that is
+# applied at 1 ms and cleared at 6 ms (switch element).
+title: 4-terminal example with junction and timed fault
+
+sim: {tstop: 15e-3, tstep: 1e-7, tmax: 1e-7}
+
+cables:
+  # Second cable type for illustration (scaled copy of the default cable).
+  lighter_cable:
+    L_per_km: 439.3e-6
+    R_per_km: 0.056
+    C_end_per_km: 0.30e-6
+    R_sheath_per_km: 0.2
+
+converter_defaults: {type: capacitor, ner_ohm: 1.0}
+
+converters:
+  T1: {ner_ohm: 0.1}
+  T2: {}
+  T3: {c_pole: 1e-3}
+  T4: {type: bridge2l, ner_ohm: 10}
+
+buses:
+  J: {sheath_earth_ohm: 5}
+
+lines:
+  L1J: {from: T1, to: J, length_km: 8, pi_per_km: 2}
+  L2J: {from: T2, to: J, length_km: 3}
+  L3J: {from: T3, to: J, length_km: 12, cable: lighter_cable}
+  L34: {from: T3, to: T4, length_km: 6}
+  L14: {from: T1, to: T4, length_km: 15}
+
+faults:
+  F1: {line: L3J, position: 0.25, type: NG, r_ohm: 0.5, t_on: 1e-3, t_off: 6e-3}

@@ -1,0 +1,6 @@
+__pycache__/
+netlist_gen/out/
+netlist_gen/webapp/node_modules/
+netlist_gen/webapp/_site/
+netlist_gen/webapp/.venv/
+_site/

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>netgen: DC network fault simulator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="static/vendor/uPlot.min.css">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header id="top">
+  <input id="title" class="title" spellcheck="false" title="Network title (config: title)">
+  <div class="btns">
+    <button id="bNew" title="Start an empty network">New</button>
+    <select id="selExample" title="Load an example from netlist_gen/configs"><option value="">Examples…</option></select>
+    <button id="bImport" title="Import a YAML or JSON config">Import</button>
+    <input id="fileImport" type="file" accept=".yaml,.yml,.json" hidden>
+    <button id="bYaml" title="View, edit and download the YAML config">YAML</button>
+    <button id="bNetlist" title="View and download the SPICE netlist">Netlist</button>
+    <button id="bRun" class="primary" title="Run ngspice (Ctrl+Enter)">Run</button>
+  </div>
+  <div id="status" class="status"></div>
+</header>
+
+<nav id="tabs">
+  <button data-tab="topo" class="active">Topology</button>
+  <button data-tab="results">Results</button>
+</nav>
+
+<main>
+  <section id="topo" class="tab active">
+    <div id="toolbar">
+      <button data-mode="select" class="active" title="Select / drag (V or Esc)">Select</button>
+      <button data-mode="converter" title="Click the canvas to add a converter (C)">+ Converter</button>
+      <button data-mode="bus" title="Click the canvas to add a passive bus (B)">+ Bus</button>
+      <button data-mode="line" title="Click two nodes to add a cable line (L)">+ Line</button>
+      <button data-mode="fault" title="Click a line (at the fault position) or a node (F)">+ Fault</button>
+      <span class="sep"></span>
+      <button id="bDelete" title="Delete selected (Del)">Delete</button>
+      <button id="bUndo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="bRedo" title="Redo (Ctrl+Y)">Redo</button>
+      <span class="sep"></span>
+      <button id="bLayout" title="Automatic layout">Auto layout</button>
+      <button id="bFit" title="Fit view">Fit</button>
+      <span id="hint" class="hint"></span>
+    </div>
+    <div id="canvasWrap">
+      <svg id="canvas" tabindex="0">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e8eaee" stroke-width="1"/>
+          </pattern>
+        </defs>
+        <rect id="bg" width="100%" height="100%" fill="url(#grid)"/>
+        <g id="world"></g>
+      </svg>
+    </div>
+    <aside id="props"></aside>
+  </section>
+
+  <section id="results" class="tab">
+    <aside id="sigpanel">
+      <div id="caseBox"></div>
+      <input id="sigFilter" placeholder="Filter signals…" spellcheck="false">
+      <div class="small">Ticks add signals to the active plot.</div>
+      <div id="sigList"></div>
+    </aside>
+    <div id="resMain">
+      <div id="resEmpty" class="empty">No results yet. Build a network and press Run.</div>
+      <div id="sweepBox"></div>
+      <div id="plotBar">
+        <button id="bAddPlot">Add plot</button>
+        <button id="bResetZoom">Full time range</button>
+        <button id="bWinMetrics" title="Recompute metrics over the visible time window">Metrics for visible window</button>
+        <button id="bCsvWave" title="Full-resolution CSV of the active plot's signals over the visible window">Waveforms CSV</button>
+        <button id="bCaseNetlist">Case netlist</button>
+        <button id="bCaseLog">ngspice log</button>
+        <span id="winLabel" class="hint"></span>
+      </div>
+      <div id="plots"></div>
+      <div id="metricsBox"></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg">
+  <form method="dialog" id="dlgForm">
+    <h3 id="dlgTitle"></h3>
+    <div id="dlgBody"></div>
+    <div id="dlgBtns"></div>
+  </form>
+</dialog>
+
+<script src="static/vendor/uPlot.iife.min.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

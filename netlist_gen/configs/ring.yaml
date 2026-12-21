@@ -1,0 +1,19 @@
+# Ring (triangle) 3-terminal network (dc3t_fault_sim.py "ring").
+title: Ring 3-terminal, 10 km lines, P-P fault at L12 midpoint
+
+sim: {tstop: 10e-3, tstep: 1e-7, tmax: 1e-7}
+
+converter_defaults: {type: capacitor, c_pole: 2e-3, ner_ohm: 1.0}
+
+converters:
+  T1: {}
+  T2: {}
+  T3: {}
+
+lines:
+  L12: {from: T1, to: T2, length_km: 10}
+  L23: {from: T2, to: T3, length_km: 10}
+  L31: {from: T3, to: T1, length_km: 10}
+
+faults:
+  F1: {line: L12, position: 0.5, type: PP, r_ohm: 1.0}

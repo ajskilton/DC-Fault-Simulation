@@ -1,0 +1,27 @@
+# Ring network with AC grid infeed (dc3t_grid.py / dc3t_npc.py converter models).
+# T1, T2: NPC diode network (IGBTs blocked); T3: 2-level diode bridge.
+# Pole-to-ground fault at 2 km from T2 on L23.
+title: Ring 3-terminal with grid infeed, P-G fault on L23
+
+sim: {tstop: 40e-3, tstep: 2e-7, tmax: 2e-7}
+
+converter_defaults:
+  type: npc
+  v_phase_pk: 784      # phase peak [V]
+  l_choke: 8e-3        # [H]
+  f: 50
+  alpha_deg: 0
+  ner_ohm: 1.0
+
+converters:
+  T1: {}
+  T2: {}
+  T3: {type: bridge2l}
+
+lines:
+  L12: {from: T1, to: T2, length_km: 10}
+  L23: {from: T2, to: T3, length_km: 10}
+  L31: {from: T3, to: T1, length_km: 10}
+
+faults:
+  F1: {line: L23, km: 2, type: PG, r_ohm: 0.1}
