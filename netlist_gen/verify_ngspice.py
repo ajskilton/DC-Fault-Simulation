@@ -27,7 +27,7 @@ def run(cfg_path, sets=(), tmpdir=None):
         netgen.set_path(cfg, k, netgen.parse_scalar(v))
     text, nl = netgen.build(cfg)
     tmpdir = tmpdir or tempfile.mkdtemp(prefix="netgen_")
-    vecs = [f"@{d.lower()}[id]" for d in nl.diodes]
+    vecs = [netgen.diode_vector(nl, d) for d in nl.diodes]
     data = os.path.join(tmpdir, "diodes.txt")
     ctrl = (".control\nset wr_singlescale\nset wr_vecnames\nrun\n"
             f"wrdata {data} {' '.join(vecs)}\nquit\n.endc\n")

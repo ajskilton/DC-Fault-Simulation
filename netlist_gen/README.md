@@ -34,6 +34,7 @@ overridden per item.
 | | `options` | {} | Extra `.options` (e.g. `{method: gear}`) |
 | `models` | `diode` | `D(Is=1e-14 N=1)` | `.model DFW` (LTspice default diode, as in the .asc) |
 | | `diode_r_off` | 1e7 | Resistor across each diode (None = omit) |
+| | `diode_ammeter_r` | 1e-4 | Series resistor in each diode used to measure its current (None = omit, use `@d[id]` / `I(D)`) |
 | | `switch` | `SW(Ron=1u Roff=1G Vt=0.5 Vh=0)` | Timed-fault switch model |
 | `cables.<name>` | `L_per_km`, `R_per_km` | 439.3 µH, 0.028 Ω | Series per pole |
 | | `C_end_per_km` | 0.37 µF | P–sheath and sheath–N C at each section end |
@@ -62,6 +63,7 @@ overridden per item.
 - Converter / bus `X`: `X_P`, `X_N`, `X_S` (sheath bus); midpoint is `0` unless `midpoint_earth_ohm` > 0 (`X_M`).
 - Line `L` ends: `L_a_P/N/S` (from-side), `L_b_P/N/S` (to-side); fault points `L_x1_*`, `L_x2_*`, …
 - Terminal currents (bus → line positive): `I(RI_<L>_<a|b><P|N|S>)`, or `I(VI_…)` with `ammeter: vsource`.
+- Diode currents: `I(RM<T>_D…)`, the series sensing resistor of diode `D<T>_D…` (anode → `D<T>_D…_m` → `RM…` → cathode).
 - Diodes: `D<T>_D1`, `D<T>_D2` (capacitor); `D<T>_Du<ph>`, `D<T>_Dl<ph>` (bridge2l); `D<T>_D1..4<ph>`, `D<T>_Dc1/2<ph>` (npc).
 
 ## Examples (`configs/`)
@@ -72,6 +74,9 @@ overridden per item.
 | `ring.yaml` | Triangle T1–T2–T3; 10 km |
 | `meshed.yaml` | Ring + passive hub H via 5.774 km (L/√3) spokes |
 | `ring_grid_npc.yaml` | Ring with grid infeed: T1, T2 NPC, T3 2-level; P–G fault 2 km from T2 on L23 |
+| `yang2012_sc.yaml` | Yang et al. 2012 Table I: one converter, 1 km to a bolted P–P fault |
+| `yang2012_pg.yaml` | Yang et al. 2012 Table II: P–earth fault, R_F 0.5 Ω, no grid infeed |
+| `yang2012_pg_grid.yaml` | As above with a 2-level bridge, 392 V phase peak, 8 mH choke |
 | `example_4terminal.yaml` | 4 converters, earthed junction, two cable types, 2 pi/km on one line, N–G fault switched on at 1 ms and cleared at 6 ms |
 
 ## Verification (ngspice 42)
@@ -89,12 +94,19 @@ All five examples run to completion. Against the existing Python solvers
 
 P–G capacitor cases: no diode conduction in 0–10 ms in either solver.
 
+A wider comparison (Yang et al. 2012, and 26 cases of the earlier 3-terminal study
+over 0–100 ms, including the 2-level and NPC grid-infeed models) is in
+[`validation/RESULTS.md`](validation/RESULTS.md).
+
 ## Notes
 
 - `tmax` = 1 µs gives a numerical overshoot of the diode turn-on peak in ngspice
   (ring T3: 674 A vs 471 A at 0.1 µs); I²t is unaffected. Default is 0.1 µs.
-- A diode `Rs` in the model produced non-physical MA spikes in ngspice `@d[id]` with
-  the bridge models; the default model has no `Rs`.
+- ngspice's `@d[id]` diode current output shows non-physical spikes of tens of kA to
+  MA, about 0.1 µs long, at bridge-diode commutations (KCL at the AC node is violated
+  while node voltages are unaffected). Diode currents are therefore read from a series
+  0.1 mΩ resistor (`models.diode_ammeter_r`). With 1e-5 Ω, a 3-level NPC case at
+  `tmax` 0.2 µs failed with "timestep too small"; 1e-4 Ω ran in all cases tested.
 - `ammeter: vsource` with ngspice trapezoidal integration stalls at t = 0; add
   `sim.options.method: gear` if 0 V ammeters are wanted in ngspice.
 - Element ICs are written as numbers; change voltages in the config and regenerate

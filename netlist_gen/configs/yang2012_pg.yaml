@@ -1,0 +1,22 @@
+# Yang, Fletcher, O'Reilly, IEEE TIE 59(10) 2012, Table II: pole-to-ground fault,
+# stage 1 (DC-side discharge, no grid). Same cable and DC link as Table I,
+# fault R_f = 0.5 ohm from P to earth; midpoint earthed.
+# R_f + R/2 = 0.56 ohm > 2 sqrt(L/4C) = 0.237 ohm: overdamped, no freewheel.
+# Reference: v_dc,pos = 475.0 / 365.6 / 206.1 V at 1 / 3.88 / 10 ms, peak ~0.80 kA.
+title: Yang 2012 Table II, pole-to-ground (no grid)
+system: {v_pole: 500}
+sim: {tstop: 40e-3, tstep: 1e-6, tmax: 1e-6}
+cables:
+  yang2012:
+    L_per_km: 0.28e-3
+    R_per_km: 0.06
+    C_end_per_km: 1e-12
+    R_sheath_per_km: 0.001
+converters:
+  T1: {type: capacitor, v_pole: 500, c_pole: 20e-3, ner_ohm: 1}
+buses:
+  F: {}
+lines:
+  L1F: {from: T1, to: F, length_km: 1, cable: yang2012}
+faults:
+  F1: {bus: F, type: PE, r_ohm: 0.5}

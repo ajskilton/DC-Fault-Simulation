@@ -101,7 +101,7 @@ ngspice's time reference; *Cancel* kills the running processes.
 The simulated netlist is the `netgen.py` ngspice dialect with the `.save` line replaced by:
 pole and sheath voltages at every converter and bus, P/N/sheath currents at both ends of every
 line (`@RI_…[i]`, or `I(VI_…)` with `ammeter: vsource`), fault resistor currents
-(`@RF_…[i]`), every diode current (`@D…[id]`) and the AC source currents of
+(`@RF_…[i]`), every diode current (`@RM…[i]`, the diode's series sensing resistor) and the AC source currents of
 `bridge2l`/`npc` converters. *Case netlist* in the Results tab shows the exact file.
 
 A case is refused if its raw file would exceed 4 GB (≈ tstop / min(tmax, tstep) × vectors × 8 bytes).
