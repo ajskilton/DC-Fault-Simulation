@@ -1,0 +1,23 @@
+# Yang, Fletcher, O'Reilly, IEEE TIE 59(10) 2012, Table I: DC-side short circuit.
+# DC link C = 10 mF at 1 kV (two 20 mF poles at 500 V), cable loop R = 0.12 ohm,
+# L = 0.56 mH (per pole 0.06 ohm, 0.28 mH), bolted P-N fault at the cable end.
+# No grid infeed: freewheel diodes D1/D2 stand for the bridge (stage 1 and 2).
+# Reference: t1 (v_dc = 0) 4.47 ms with I0 = 0 (paper 4.52 ms with I0 = -63 A),
+# i(t1) 2.618 kA (paper 2.585 kA), peak ~3.0 kA, stage-2 decay tau = L/R = 4.67 ms.
+title: Yang 2012 Table I, short circuit (no grid)
+system: {v_pole: 500}
+sim: {tstop: 20e-3, tstep: 1e-6, tmax: 1e-6}
+cables:
+  yang2012:
+    L_per_km: 0.28e-3
+    R_per_km: 0.06
+    C_end_per_km: 1e-12      # paper neglects cable capacitance
+    R_sheath_per_km: 0.001
+converters:
+  T1: {type: capacitor, v_pole: 500, c_pole: 20e-3, ner_ohm: 1}
+buses:
+  F: {}
+lines:
+  L1F: {from: T1, to: F, length_km: 1, cable: yang2012}
+faults:
+  F1: {bus: F, type: PP, r_ohm: 1e-6}

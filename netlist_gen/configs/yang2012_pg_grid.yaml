@@ -1,0 +1,20 @@
+# Yang 2012 Table II pole-to-ground fault with AC grid infeed: 2-level diode
+# bridge (IGBTs blocked), 392 V phase peak, 8 mH choke, star earthed.
+# Reference: first diode conduction t1 = 3.88 ms, diode peak 0.185 kA (paper).
+title: Yang 2012 Table II, pole-to-ground with grid infeed
+system: {v_pole: 500}
+sim: {tstop: 40e-3, tstep: 1e-6, tmax: 1e-6}
+cables:
+  yang2012:
+    L_per_km: 0.28e-3
+    R_per_km: 0.06
+    C_end_per_km: 1e-12
+    R_sheath_per_km: 0.001
+converters:
+  T1: {type: bridge2l, v_pole: 500, c_pole: 20e-3, ner_ohm: 1, v_phase_pk: 392, l_choke: 8e-3, alpha_deg: 0}
+buses:
+  F: {}
+lines:
+  L1F: {from: T1, to: F, length_km: 1, cable: yang2012}
+faults:
+  F1: {bus: F, type: PE, r_ohm: 0.5}

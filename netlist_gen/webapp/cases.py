@@ -59,7 +59,7 @@ def build_case(cfg, control=True):
         add(f"i(@RF_{F}[i])", f"{F} fault current", "Fault current", "A", "ifault", fault=F)
     for d in nl.diodes:
         conv = d[1:].split("_")[0]
-        add(f"i(@{d}[id])", d[1:], f"Diode current: {conv}", "A", "idiode", conv=conv, diode=d)
+        add("i(" + netgen.diode_vector(nl, d) + ")", d[1:], f"Diode current: {conv}", "A", "idiode", conv=conv, diode=d)
     for T, p in convs.items():
         if p["type"] in ("bridge2l", "npc"):
             for ph in "abc":

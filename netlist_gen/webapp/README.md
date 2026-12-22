@@ -101,7 +101,7 @@ ngspice's time reference; *Cancel* kills the running processes.
 The simulated netlist is the `netgen.py` ngspice dialect with the `.save` line replaced by:
 pole and sheath voltages at every converter and bus, P/N/sheath currents at both ends of every
 line (`@RI_…[i]`, or `I(VI_…)` with `ammeter: vsource`), fault resistor currents
-(`@RF_…[i]`), every diode current (`@D…[id]`) and the AC source currents of
+(`@RF_…[i]`), every diode current (`@RM…[i]`, the diode's series sensing resistor) and the AC source currents of
 `bridge2l`/`npc` converters. *Case netlist* in the Results tab shows the exact file.
 
 A case is refused if its raw file would exceed 4 GB (≈ tstop / min(tmax, tstep) × vectors × 8 bytes).
@@ -139,9 +139,9 @@ GitHub Pages' `/<repo>/` sub-path). Metrics and decimation are a JS port of `sim
 
 | Case | Signal | Native | Browser |
 |---|---|---|---|
-| `ring.yaml` P–P, 10 ms | T3 D1 peak / I²t | 471.26 A / 305.92 A²s | 471.26 A / 305.92 A²s |
-| `ring_grid_npc.yaml`, 40 ms | T1 D1b peak / I²t | 222.8 A / 379.43 A²s | 222.76 A / 379.43 A²s |
-| `ring_grid_npc.yaml`, 40 ms | T2 D2b peak / I²t | 281.6 A / 563.68 A²s | 281.56 A / 563.68 A²s |
+| `ring.yaml` P–P, 10 ms | T3 D1 peak / I²t | 469.5 A / 305.30 A²s | 469.50 A / 305.30 A²s |
+| `yang2012_pg_grid.yaml`, 40 ms | T1 Dub peak / I²t | 183.4 A / 254.43 A²s | 183.38 A / 254.43 A²s |
+| `ring_grid_npc.yaml`, 40 ms | T1 D1b peak / I²t (`@d[id]`, before the series sensing resistor) | 222.8 A / 379.43 A²s | 222.76 A / 379.43 A²s |
 
 ### Limits (measured in headless Chromium, 4-core Linux VM)
 

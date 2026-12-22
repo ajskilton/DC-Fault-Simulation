@@ -62,6 +62,16 @@ DEFAULTS = {
         # dc3t_fault_sim.py). Keeps NPC inner nodes defined when all diodes
         # are off. None = omit.
         "diode_r_off": 1e7,
+        # Series resistor in every diode used as its current sensor
+        # (RM<name without D>, see Netlist.D). ngspice's @d[id] output showed
+        # non-physical kA-MA spikes lasting ~0.1 us at bridge commutations
+        # (KCL at the AC node violated, node voltages unaffected); the resistor
+        # current is computed from the solved node voltages and has none.
+        # 1e-5 and 1e-4 failed ("timestep too small" at an NPC switch node) in
+        # some NPC cases; 1e-3 ran all 531 cases of validation/rerun_studies.py.
+        # 1 mOhm is also the on-resistance of the earlier PWL-diode solver.
+        # None = no sensor, use @d[id] / I(D).
+        "diode_ammeter_r": 1e-3,
         "switch": "SW(Ron=1u Roff=1G Vt=0.5 Vh=0)",
     },
     "cables": {
@@ -198,9 +208,11 @@ def safe(name):
 
 
 class Netlist:
-    def __init__(self, dialect, diode_r_off=None):
+    def __init__(self, dialect, diode_r_off=None, diode_ammeter_r=None):
         self.dialect = dialect
         self.diode_r_off = diode_r_off
+        self.diode_ammeter_r = diode_ammeter_r
+        self.diode_sensor = {}        # diode name -> sensing resistor name
         self.lines = []
         self.diodes = []
         self.count = {}
@@ -233,7 +245,14 @@ class Netlist:
 
     def D(self, tag, anode, cathode):
         n = self._name("D", tag)
-        self.lines.append(f"{n} {anode} {cathode} DFW")
+        if self.diode_ammeter_r:
+            mid = f"{n}_m"
+            self.lines.append(f"{n} {anode} {mid} DFW")
+            rs = f"RM{n[1:]}"
+            self.lines.append(f"{rs} {mid} {cathode} {fmt(self.diode_ammeter_r)}")
+            self.diode_sensor[n] = rs
+        else:
+            self.lines.append(f"{n} {anode} {cathode} DFW")
         self.diodes.append(n)
         if self.diode_r_off:
             self.R(f"{tag}_off", anode, cathode, self.diode_r_off)
@@ -336,11 +355,19 @@ def add_span(nl, tag, A, B, length, cab, pi_per_km, shunt, sec_counter):
     return n, seg
 
 
+def diode_vector(nl, d):
+    """ngspice vector holding the current of diode d (anode -> cathode)."""
+    if d in nl.diode_sensor:
+        return f"@{nl.diode_sensor[d].lower()}[i]"
+    return f"@{d.lower()}[id]"
+
+
 def build(cfg):
     dialect = cfg["dialect"]
     if dialect not in ("ltspice", "ngspice"):
         raise ValueError("dialect must be ltspice or ngspice")
-    nl = Netlist(dialect, num(cfg["models"].get("diode_r_off")))
+    nl = Netlist(dialect, num(cfg["models"].get("diode_r_off")),
+                 num(cfg["models"].get("diode_ammeter_r")))
     v_sys = num(cfg["system"]["v_pole"])
 
     convs = {safe(k): deep_merge(cfg["converter_defaults"], v or {})
@@ -476,10 +503,11 @@ def build(cfg):
                     f"{fmt(num(sim['tmax']))}" + (" uic" if sim["uic"] else ""))
     if dialect == "ltspice" and cfg["measure"].get("diodes"):
         for d in nl.diodes:
-            nl.lines.append(f".meas TRAN ipk_{d} MAX I({d})")
-            nl.lines.append(f".meas TRAN i2t_{d} INTEG I({d})*I({d})")
+            i = f"I({nl.diode_sensor[d]})" if d in nl.diode_sensor else f"I({d})"
+            nl.lines.append(f".meas TRAN ipk_{d} MAX {i}")
+            nl.lines.append(f".meas TRAN i2t_{d} INTEG {i}*{i}")
     if dialect == "ngspice":
-        nl.lines.append(".save all " + " ".join(f"@{d.lower()}[id]" for d in nl.diodes))
+        nl.lines.append(".save all " + " ".join(diode_vector(nl, d) for d in nl.diodes))
     nl.lines.append(".end")
     return "\n".join(nl.lines) + "\n", nl
 
