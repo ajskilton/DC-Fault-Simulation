@@ -2,101 +2,101 @@ case,quantity,reference,netgen_ngspice,diff_pct,note
 Yang SC,t1 (v_dc = 0) [ms],4.47,4.47089,+0.02,solver 4.47 (I0 = 0); paper 4.52 with I0 = -63 A
 Yang SC,cable current at t1 [A],2618,2616.77,-0.05,solver 2618; paper 2585 with I0 = -63 A
 Yang SC,peak cable current [A],2990,2993.87,+0.13,paper ~3000 (Fig. 4)
-Yang SC,i(t1 + 4.67 ms) / i(t1),0.359,0.362768,+1.05,e^-1 = 0.368 without diode drop
+Yang SC,i(t1 + 4.67 ms) / i(t1),0.359,0.357336,-0.46,e^-1 = 0.368 without diode drop
 Yang PG,"v_dc,pos at 1 ms [V]",475,474.979,-0.00,eq. (10)
 Yang PG,"v_dc,pos at 3.88 ms [V]",365.6,365.589,-0.00,eq. (10)
 Yang PG,"v_dc,pos at 10 ms [V]",206.1,206.087,-0.01,eq. (10)
 Yang PG,peak cable current [A],800,801.636,+0.20,paper ~800 (Fig. 7a)
 Yang PG,freewheel diode peak [A],0,0,,overdamped: no conduction
-Yang PG grid a=0,diode peak [A],183.7,183.432,-0.15,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=0,first conduction [ms],3.88,4.33326,+11.68,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=30,diode peak [A],183.7,183.701,+0.00,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=30,first conduction [ms],3.88,3.86506,-0.39,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=60,diode peak [A],183.7,183.785,+0.05,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=0,diode peak [A],183.7,183.383,-0.17,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=0,first conduction [ms],3.88,4.33327,+11.68,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=30,diode peak [A],183.7,183.65,-0.03,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=30,first conduction [ms],3.88,3.86507,-0.38,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=60,diode peak [A],183.7,183.731,+0.02,earlier solver 183.5-183.9; paper 185
 Yang PG grid a=60,first conduction [ms],3.88,6.47777,+66.95,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=90,diode peak [A],183.7,183.512,-0.10,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=90,first conduction [ms],3.88,5.31857,+37.08,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=120,diode peak [A],183.7,183.432,-0.15,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=120,first conduction [ms],3.88,4.33326,+11.68,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=150,diode peak [A],183.7,183.701,+0.00,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=150,first conduction [ms],3.88,3.86506,-0.38,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=180,diode peak [A],183.7,183.785,+0.05,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=180,first conduction [ms],3.88,6.47777,+66.95,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=210,diode peak [A],183.7,183.512,-0.10,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=90,diode peak [A],183.7,183.456,-0.13,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=90,first conduction [ms],3.88,5.31859,+37.08,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=120,diode peak [A],183.7,183.383,-0.17,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=120,first conduction [ms],3.88,4.33327,+11.68,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=150,diode peak [A],183.7,183.65,-0.03,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=150,first conduction [ms],3.88,3.86507,-0.38,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=180,diode peak [A],183.7,183.731,+0.02,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=180,first conduction [ms],3.88,6.47778,+66.95,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=210,diode peak [A],183.7,183.456,-0.13,earlier solver 183.5-183.9; paper 185
 Yang PG grid a=210,first conduction [ms],3.88,5.31857,+37.08,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=240,diode peak [A],183.7,183.432,-0.15,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=240,first conduction [ms],3.88,4.33327,+11.68,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=270,diode peak [A],183.7,183.701,+0.00,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=270,first conduction [ms],3.88,3.86506,-0.39,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=300,diode peak [A],183.7,183.785,+0.05,earlier solver 183.5-183.9; paper 185
-Yang PG grid a=300,first conduction [ms],3.88,6.47777,+66.95,paper t1 = 3.88; earlier 3.87-6.48 by angle
-Yang PG grid a=330,diode peak [A],183.7,183.512,-0.10,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=240,diode peak [A],183.7,183.383,-0.17,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=240,first conduction [ms],3.88,4.33326,+11.68,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=270,diode peak [A],183.7,183.65,-0.03,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=270,first conduction [ms],3.88,3.86508,-0.38,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=300,diode peak [A],183.7,183.731,+0.02,earlier solver 183.5-183.9; paper 185
+Yang PG grid a=300,first conduction [ms],3.88,6.47776,+66.95,paper t1 = 3.88; earlier 3.87-6.48 by angle
+Yang PG grid a=330,diode peak [A],183.7,183.456,-0.13,earlier solver 183.5-183.9; paper 185
 Yang PG grid a=330,first conduction [ms],3.88,5.31858,+37.08,paper t1 = 3.88; earlier 3.87-6.48 by angle
-NPC ring PG RF 0.1,worst switch-diode I2t 0-100 ms [A2s],995.27,994.56,-0.07,worst T2_D2b (earlier T2_D2b)
-NPC ring PG RF 0.1,switch-diode peak [A],252.37,252.354,-0.01,
-NPC ring PG RF 0.1,clamp-diode peak [A],0,6.48221e-05,,
-NPC ring PG RF 0.1,diode onset [ms],3,2.99961,-0.01,first diode > 1 A
-NPC ring PP RF 0.1,worst switch-diode I2t 0-100 ms [A2s],3813.09,3808.46,-0.12,worst T1_D4c (earlier T1_D4c)
-NPC ring PP RF 0.1,switch-diode peak [A],519.31,519.473,+0.03,
-NPC ring PP RF 0.1,clamp-diode peak [A],245.9,246.028,+0.05,
+NPC ring PG RF 0.1,worst switch-diode I2t 0-100 ms [A2s],995.27,993.991,-0.13,worst T2_D2b (earlier T2_D2b)
+NPC ring PG RF 0.1,switch-diode peak [A],252.37,252.279,-0.04,
+NPC ring PG RF 0.1,clamp-diode peak [A],0,7.26464e-05,,
+NPC ring PG RF 0.1,diode onset [ms],3,2.99964,-0.01,first diode > 1 A
+NPC ring PP RF 0.1,worst switch-diode I2t 0-100 ms [A2s],3813.09,3804.77,-0.22,worst T1_D4c (earlier T1_D4c)
+NPC ring PP RF 0.1,switch-diode peak [A],519.31,519.13,-0.03,
+NPC ring PP RF 0.1,clamp-diode peak [A],245.9,245.848,-0.02,
 NPC ring PP RF 0.1,diode onset [ms],1.71,1.70544,-0.27,first diode > 1 A
 bridge2l meshed PG RF 0.1,"fault current peak, t >= 20 us [A]",876.988,879.184,+0.25,incl. t = 0+ cable-C discharge: 9737 A
-bridge2l meshed PG RF 0.1,T1_Dub peak [A],241.045,241.02,-0.01,
-bridge2l meshed PG RF 0.1,T1_Dub I2t 0-10 ms [A2s],0.94067,0.93997,-0.07,
-bridge2l meshed PG RF 0.1,T1_Dub I2t 0-100 ms [A2s],984.145,983.764,-0.04,worst here: T1_Dub
+bridge2l meshed PG RF 0.1,T1_Dub peak [A],241.045,240.986,-0.02,
+bridge2l meshed PG RF 0.1,T1_Dub I2t 0-10 ms [A2s],0.94067,0.940284,-0.04,
+bridge2l meshed PG RF 0.1,T1_Dub I2t 0-100 ms [A2s],984.145,983.497,-0.07,worst here: T1_Dub
 bridge2l meshed PP RF 0.1,"fault current peak, t >= 20 us [A]",1733.5,1734.37,+0.05,incl. t = 0+ cable-C discharge: 18974 A
-bridge2l meshed PP RF 0.1,T1_Dlc peak [A],495.746,495.752,+0.00,
-bridge2l meshed PP RF 0.1,T1_Dlc I2t 0-10 ms [A2s],299.303,295.235,-1.36,
-bridge2l meshed PP RF 0.1,T1_Dlc I2t 0-100 ms [A2s],3701.62,3694.62,-0.19,worst here: T2_Dlc
+bridge2l meshed PP RF 0.1,T1_Dlc peak [A],495.746,495.579,-0.03,
+bridge2l meshed PP RF 0.1,T1_Dlc I2t 0-10 ms [A2s],299.303,297.679,-0.54,
+bridge2l meshed PP RF 0.1,T1_Dlc I2t 0-100 ms [A2s],3701.62,3695.62,-0.16,worst here: T2_Dlc
 bridge2l radial PG RF 0.1,"fault current peak, t >= 20 us [A]",841.069,842.279,+0.14,incl. t = 0+ cable-C discharge: 9737 A
-bridge2l radial PG RF 0.1,T2_Dua peak [A],248.636,248.608,-0.01,
-bridge2l radial PG RF 0.1,T2_Dua I2t 0-10 ms [A2s],221.416,221.359,-0.03,
-bridge2l radial PG RF 0.1,T2_Dua I2t 0-100 ms [A2s],1022.33,1021.97,-0.04,worst here: T2_Dua
+bridge2l radial PG RF 0.1,T2_Dua peak [A],248.636,248.536,-0.04,
+bridge2l radial PG RF 0.1,T2_Dua I2t 0-10 ms [A2s],221.416,221.24,-0.08,
+bridge2l radial PG RF 0.1,T2_Dua I2t 0-100 ms [A2s],1022.33,1021.52,-0.08,worst here: T2_Dua
 bridge2l radial PP RF 0.1,"fault current peak, t >= 20 us [A]",1674.46,1675.24,+0.05,incl. t = 0+ cable-C discharge: 18974 A
-bridge2l radial PP RF 0.1,T2_Dlc peak [A],549.873,549.89,+0.00,
-bridge2l radial PP RF 0.1,T2_Dlc I2t 0-10 ms [A2s],545.263,527.737,-3.21,
-bridge2l radial PP RF 0.1,T2_Dlc I2t 0-100 ms [A2s],4302.55,4274.52,-0.65,worst here: T2_Dlc
+bridge2l radial PP RF 0.1,T2_Dlc peak [A],549.873,549.622,-0.05,
+bridge2l radial PP RF 0.1,T2_Dlc I2t 0-10 ms [A2s],545.263,541.34,-0.72,
+bridge2l radial PP RF 0.1,T2_Dlc I2t 0-100 ms [A2s],4302.55,4290.4,-0.28,worst here: T2_Dlc
 bridge2l ring PG RF 0.1,"fault current peak, t >= 20 us [A]",863.697,866.036,+0.27,incl. t = 0+ cable-C discharge: 9737 A
-bridge2l ring PG RF 0.1,T1_Dub peak [A],252.496,252.48,-0.01,
-bridge2l ring PG RF 0.1,T1_Dub I2t 0-10 ms [A2s],0.272961,0.272689,-0.10,
-bridge2l ring PG RF 0.1,T1_Dub I2t 0-100 ms [A2s],997.391,997.025,-0.04,worst here: T2_Dub
+bridge2l ring PG RF 0.1,T1_Dub peak [A],252.496,252.442,-0.02,
+bridge2l ring PG RF 0.1,T1_Dub I2t 0-10 ms [A2s],0.272961,0.272856,-0.04,
+bridge2l ring PG RF 0.1,T1_Dub I2t 0-100 ms [A2s],997.391,996.74,-0.07,worst here: T2_Dub
 bridge2l ring PP RF 0.1,"fault current peak, t >= 20 us [A]",1701.16,1699.43,-0.10,incl. t = 0+ cable-C discharge: 18974 A
-bridge2l ring PP RF 0.1,T2_Dlc peak [A],487.277,487.275,-0.00,
-bridge2l ring PP RF 0.1,T2_Dlc I2t 0-10 ms [A2s],318.132,312.701,-1.71,
-bridge2l ring PP RF 0.1,T2_Dlc I2t 0-100 ms [A2s],3846.74,3842.14,-0.12,worst here: T1_Dlc
+bridge2l ring PP RF 0.1,T2_Dlc peak [A],487.277,487.084,-0.04,
+bridge2l ring PP RF 0.1,T2_Dlc I2t 0-10 ms [A2s],318.132,316.15,-0.62,
+bridge2l ring PP RF 0.1,T2_Dlc I2t 0-100 ms [A2s],3846.74,3841.48,-0.14,worst here: T2_Dlc
 capacitor meshed PG RF 0.1,"fault current peak, t >= 20 us [A]",876.982,879.19,+0.25,incl. t = 0+ cable-C discharge: 9867 A
-capacitor meshed PG RF 0.1,T3_D1 peak [A],115.567,113.216,-2.03,
-capacitor meshed PG RF 0.1,T3_D1 I2t 0-10 ms [A2s],0.0587752,0.0410207,-30.21,
-capacitor meshed PG RF 0.1,T3_D1 I2t 0-100 ms [A2s],12.5222,12.4378,-0.67,worst here: T3_D1
+capacitor meshed PG RF 0.1,T3_D1 peak [A],115.567,112.772,-2.42,
+capacitor meshed PG RF 0.1,T3_D1 I2t 0-10 ms [A2s],0.0587752,0.0402881,-31.45,
+capacitor meshed PG RF 0.1,T3_D1 I2t 0-100 ms [A2s],12.5222,12.4078,-0.91,worst here: T3_D1
 capacitor meshed PP RF 0.1,"fault current peak, t >= 20 us [A]",1727.31,1728.28,+0.06,incl. t = 0+ cable-C discharge: 19474 A
-capacitor meshed PP RF 0.1,T3_D1 peak [A],905.016,907.398,+0.26,
-capacitor meshed PP RF 0.1,T3_D1 I2t 0-10 ms [A2s],2980.8,2988.23,+0.25,
-capacitor meshed PP RF 0.1,T3_D1 I2t 0-100 ms [A2s],6015.36,6037.84,+0.37,worst here: T3_D1
+capacitor meshed PP RF 0.1,T3_D1 peak [A],905.016,906.789,+0.20,
+capacitor meshed PP RF 0.1,T3_D1 I2t 0-10 ms [A2s],2980.8,2981.57,+0.03,
+capacitor meshed PP RF 0.1,T3_D1 I2t 0-100 ms [A2s],6015.36,6004.28,-0.18,worst here: T3_D1
 capacitor meshed PP RF 1,"fault current peak, t >= 20 us [A]",1044.3,1044.48,+0.02,incl. t = 0+ cable-C discharge: 1995 A
-capacitor meshed PP RF 1,T3_D1 peak [A],423.468,423.614,+0.03,
-capacitor meshed PP RF 1,T3_D1 I2t 0-10 ms [A2s],153.037,152.946,-0.06,
-capacitor meshed PP RF 1,T3_D1 I2t 0-100 ms [A2s],162.298,162.053,-0.15,worst here: T3_D2
+capacitor meshed PP RF 1,T3_D1 peak [A],423.468,421.154,-0.55,
+capacitor meshed PP RF 1,T3_D1 I2t 0-10 ms [A2s],153.037,152.572,-0.30,
+capacitor meshed PP RF 1,T3_D1 I2t 0-100 ms [A2s],162.298,161.612,-0.42,worst here: T3_D2
 capacitor radial PG RF 0.1,"fault current peak, t >= 20 us [A]",840.538,842.285,+0.21,incl. t = 0+ cable-C discharge: 9867 A
-capacitor radial PG RF 0.1,T3_D1 peak [A],172.101,173.848,+1.02,
-capacitor radial PG RF 0.1,T3_D1 I2t 0-10 ms [A2s],5.41711e-11,2.9174e-20,-100.00,
-capacitor radial PG RF 0.1,T3_D1 I2t 0-100 ms [A2s],87.0865,88.1816,+1.26,worst here: T3_D1
+capacitor radial PG RF 0.1,T3_D1 peak [A],172.101,173.125,+0.60,
+capacitor radial PG RF 0.1,T3_D1 I2t 0-10 ms [A2s],5.41711e-11,6.80511e-21,-100.00,
+capacitor radial PG RF 0.1,T3_D1 I2t 0-100 ms [A2s],87.0865,88.0693,+1.13,worst here: T3_D1
 capacitor radial PP RF 0.1,"fault current peak, t >= 20 us [A]",1669.55,1671.99,+0.15,incl. t = 0+ cable-C discharge: 19474 A
-capacitor radial PP RF 0.1,T2_D2 peak [A],801.675,801.285,-0.05,
-capacitor radial PP RF 0.1,T2_D2 I2t 0-10 ms [A2s],2104.43,2107.12,+0.13,
-capacitor radial PP RF 0.1,T2_D2 I2t 0-100 ms [A2s],2709.79,2711.69,+0.07,worst here: T2_D1
+capacitor radial PP RF 0.1,T2_D2 peak [A],801.675,801.185,-0.06,
+capacitor radial PP RF 0.1,T2_D2 I2t 0-10 ms [A2s],2104.43,2101.88,-0.12,
+capacitor radial PP RF 0.1,T2_D2 I2t 0-100 ms [A2s],2709.79,2700.67,-0.34,worst here: T2_D1
 capacitor radial PP RF 1,"fault current peak, t >= 20 us [A]",1029.37,1030.39,+0.10,incl. t = 0+ cable-C discharge: 1995 A
-capacitor radial PP RF 1,T3_D2 peak [A],297.05,298.211,+0.39,
-capacitor radial PP RF 1,T3_D2 I2t 0-10 ms [A2s],72.656,72.8473,+0.26,
-capacitor radial PP RF 1,T3_D2 I2t 0-100 ms [A2s],268.877,271.004,+0.79,worst here: T3_D1
+capacitor radial PP RF 1,T3_D2 peak [A],297.05,297.28,+0.08,
+capacitor radial PP RF 1,T3_D2 I2t 0-10 ms [A2s],72.656,72.6618,+0.01,
+capacitor radial PP RF 1,T3_D2 I2t 0-100 ms [A2s],268.877,270.633,+0.65,worst here: T3_D1
 capacitor ring PG RF 0.1,"fault current peak, t >= 20 us [A]",863.697,866.041,+0.27,incl. t = 0+ cable-C discharge: 9867 A
-capacitor ring PG RF 0.1,T3_D1 peak [A],262.776,263.719,+0.36,
-capacitor ring PG RF 0.1,T3_D1 I2t 0-10 ms [A2s],44.9087,44.8211,-0.19,
-capacitor ring PG RF 0.1,T3_D1 I2t 0-100 ms [A2s],47.488,47.3791,-0.23,worst here: T3_D1
+capacitor ring PG RF 0.1,T3_D1 peak [A],262.776,262.099,-0.26,
+capacitor ring PG RF 0.1,T3_D1 I2t 0-10 ms [A2s],44.9087,44.7305,-0.40,
+capacitor ring PG RF 0.1,T3_D1 I2t 0-100 ms [A2s],47.488,47.2854,-0.43,worst here: T3_D1
 capacitor ring PP RF 0.1,"fault current peak, t >= 20 us [A]",1696.84,1694.22,-0.15,incl. t = 0+ cable-C discharge: 19474 A
-capacitor ring PP RF 0.1,T3_D2 peak [A],769.605,769.845,+0.03,
-capacitor ring PP RF 0.1,T3_D2 I2t 0-10 ms [A2s],1936.05,1938.86,+0.15,
-capacitor ring PP RF 0.1,T3_D2 I2t 0-100 ms [A2s],4437.95,4447.65,+0.22,worst here: T3_D2
+capacitor ring PP RF 0.1,T3_D2 peak [A],769.605,769.814,+0.03,
+capacitor ring PP RF 0.1,T3_D2 I2t 0-10 ms [A2s],1936.05,1936.85,+0.04,
+capacitor ring PP RF 0.1,T3_D2 I2t 0-100 ms [A2s],4437.95,4431.44,-0.15,worst here: T3_D2
 capacitor ring PP RF 1,"fault current peak, t >= 20 us [A]",1036.87,1037.08,+0.02,incl. t = 0+ cable-C discharge: 1995 A
-capacitor ring PP RF 1,T3_D1 peak [A],469.829,471.035,+0.26,
-capacitor ring PP RF 1,T3_D1 I2t 0-10 ms [A2s],305.825,305.859,+0.01,
-capacitor ring PP RF 1,T3_D1 I2t 0-100 ms [A2s],348.706,348.477,-0.07,worst here: T3_D2
+capacitor ring PP RF 1,T3_D1 peak [A],469.829,469.496,-0.07,
+capacitor ring PP RF 1,T3_D1 I2t 0-10 ms [A2s],305.825,305.301,-0.17,
+capacitor ring PP RF 1,T3_D1 I2t 0-100 ms [A2s],348.706,347.774,-0.27,worst here: T3_D2

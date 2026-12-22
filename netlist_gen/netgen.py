@@ -67,9 +67,11 @@ DEFAULTS = {
         # non-physical kA-MA spikes lasting ~0.1 us at bridge commutations
         # (KCL at the AC node violated, node voltages unaffected); the resistor
         # current is computed from the solved node voltages and has none.
-        # 1e-5 failed ("timestep too small") in an NPC case at tmax 0.2 us.
+        # 1e-5 and 1e-4 failed ("timestep too small" at an NPC switch node) in
+        # some NPC cases; 1e-3 ran all 531 cases of validation/rerun_studies.py.
+        # 1 mOhm is also the on-resistance of the earlier PWL-diode solver.
         # None = no sensor, use @d[id] / I(D).
-        "diode_ammeter_r": 1e-4,
+        "diode_ammeter_r": 1e-3,
         "switch": "SW(Ron=1u Roff=1G Vt=0.5 Vh=0)",
     },
     "cables": {

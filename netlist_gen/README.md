@@ -34,7 +34,7 @@ overridden per item.
 | | `options` | {} | Extra `.options` (e.g. `{method: gear}`) |
 | `models` | `diode` | `D(Is=1e-14 N=1)` | `.model DFW` (LTspice default diode, as in the .asc) |
 | | `diode_r_off` | 1e7 | Resistor across each diode (None = omit) |
-| | `diode_ammeter_r` | 1e-4 | Series resistor in each diode used to measure its current (None = omit, use `@d[id]` / `I(D)`) |
+| | `diode_ammeter_r` | 1e-3 | Series resistor in each diode used to measure its current (None = omit, use `@d[id]` / `I(D)`) |
 | | `switch` | `SW(Ron=1u Roff=1G Vt=0.5 Vh=0)` | Timed-fault switch model |
 | `cables.<name>` | `L_per_km`, `R_per_km` | 439.3 µH, 0.028 Ω | Series per pole |
 | | `C_end_per_km` | 0.37 µF | P–sheath and sheath–N C at each section end |
@@ -86,9 +86,9 @@ All five examples run to completion. Against the existing Python solvers
 
 | Case | Diode | Python | ngspice |
 |---|---|---|---|
-| radial P–P, I²t 0–10 ms | T2 D1 / T3 D1 | 20.46 / 72.66 A²s | 20.02 / 72.85 A²s |
-| ring P–P, I²t 0–10 ms | T3 D1 | 305.83 A²s | 305.86 A²s |
-| meshed P–P, I²t 0–10 ms; peak | T3 D1 | 153.04 A²s; 423.5 A | 152.95 A²s; 423.6 A |
+| radial P–P, I²t 0–10 ms | T2 D1 / T3 D1 | 20.46 / 72.66 A²s | 19.98 / 72.67 A²s |
+| ring P–P, I²t 0–10 ms | T3 D1 | 305.83 A²s | 305.30 A²s |
+| meshed P–P, I²t 0–10 ms; peak | T3 D1 | 153.04 A²s; 423.5 A | 152.57 A²s; 421.2 A |
 | ring NPC P–G, 0–40 ms, peak / I²t | T1 D1b | 176.7 A / 189.4 A²s | 176.7 A / 189.3 A²s |
 | ring NPC P–G, 0–40 ms, peak / I²t | T3 D1b | 157.0 A / 149.9 A²s | 157.0 A / 149.8 A²s |
 
@@ -96,17 +96,24 @@ P–G capacitor cases: no diode conduction in 0–10 ms in either solver.
 
 A wider comparison (Yang et al. 2012, and 26 cases of the earlier 3-terminal study
 over 0–100 ms, including the 2-level and NPC grid-infeed models) is in
-[`validation/RESULTS.md`](validation/RESULTS.md).
+[`validation/RESULTS.md`](validation/RESULTS.md). All 531 simulation runs of that study
+were re-run with `validation/rerun_studies.py` and compared with
+`validation/compare_studies.py`; summary in [`validation/STUDIES.md`](validation/STUDIES.md).
 
 ## Notes
 
 - `tmax` = 1 µs gives a numerical overshoot of the diode turn-on peak in ngspice
   (ring T3: 674 A vs 471 A at 0.1 µs); I²t is unaffected. Default is 0.1 µs.
+  0.2 µs and 0.5 µs give the same diode peaks and I²t as 0.1 µs to < 0.01 % in the
+  study cases checked; 0.5 µs keeps 100 ms runs of large networks under the hosted
+  site's 25 M-value limit.
 - ngspice's `@d[id]` diode current output shows non-physical spikes of tens of kA to
   MA, about 0.1 µs long, at bridge-diode commutations (KCL at the AC node is violated
   while node voltages are unaffected). Diode currents are therefore read from a series
-  0.1 mΩ resistor (`models.diode_ammeter_r`). With 1e-5 Ω, a 3-level NPC case at
-  `tmax` 0.2 µs failed with "timestep too small"; 1e-4 Ω ran in all cases tested.
+  1 mΩ resistor (`models.diode_ammeter_r`). With 1e-5 Ω and 1e-4 Ω, some NPC cases
+  failed with "timestep too small" at a switch node; 1e-3 Ω ran all 531 cases of
+  `validation/rerun_studies.py`. 1 mΩ equals the on-resistance of the earlier
+  piecewise-linear diode solver.
 - `ammeter: vsource` with ngspice trapezoidal integration stalls at t = 0; add
   `sim.options.method: gear` if 0 V ammeters are wanted in ngspice.
 - Element ICs are written as numbers; change voltages in the config and regenerate

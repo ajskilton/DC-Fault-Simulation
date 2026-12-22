@@ -139,8 +139,8 @@ GitHub Pages' `/<repo>/` sub-path). Metrics and decimation are a JS port of `sim
 
 | Case | Signal | Native | Browser |
 |---|---|---|---|
-| `ring.yaml` P–P, 10 ms | T3 D1 peak / I²t | 471.03 A / 305.86 A²s | 471.03 A / 305.86 A²s |
-| `yang2012_pg_grid.yaml`, 40 ms | T1 Dua peak / I²t | 182.7 A / 190.9 A²s | 182.68 A / 190.89 A²s |
+| `ring.yaml` P–P, 10 ms | T3 D1 peak / I²t | 469.5 A / 305.30 A²s | 469.50 A / 305.30 A²s |
+| `yang2012_pg_grid.yaml`, 40 ms | T1 Dub peak / I²t | 183.4 A / 254.43 A²s | 183.38 A / 254.43 A²s |
 | `ring_grid_npc.yaml`, 40 ms | T1 D1b peak / I²t (`@d[id]`, before the series sensing resistor) | 222.8 A / 379.43 A²s | 222.76 A / 379.43 A²s |
 
 ### Limits (measured in headless Chromium, 4-core Linux VM)
